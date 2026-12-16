@@ -1,0 +1,11 @@
+{
+  "name": "Casa María Cecilia",
+  "short_name": "M.ª Cecilia",
+  "description": "Casa de aldea compartida en Vega de Rengos (Cangas del Narcea, Asturias).",
+  "lang": "es",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#EEF0E5",
+  "theme_color": "#15211A",
+  "icons": [{ "src": "marca/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

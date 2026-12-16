@@ -1,0 +1,452 @@
+<!doctype html>
+<!--
+  Casa María Cecilia (Vega de Rengos, Cangas del Narcea, Asturias). PROPUESTA de web, sin publicar: no la ha
+  encargado el negocio. Datos en ref/DATOS-CECILIA.md; lo que falta, «por confirmar» (PENDIENTES.md).
+  Concepto: su azulejo pintado a mano. Ver README.md. Reparto: la portada A (entre sus marcas) es del agente
+  Azulejo; la figura #valle, del agente Valle; todo lo demás, del agente Web.
+-->
+<!-- Con ?revision sale el mando de la reunión (portada y versión); sin él, la web sale limpia con la portada A. solo-mando -->
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa María Cecilia · Casa de aldea en Vega de Rengos</title>
+<meta name="description" content="Casa de aldea compartida en Vega de Rengos (Cangas del Narcea, Asturias): cinco habitaciones dobles con baño, el desayuno casero de Gloria y Toño y los bosques de Muniellos cerca.">
+<meta name="theme-color" content="#15211A">
+<meta property="og:title" content="Casa María Cecilia · Vega de Rengos">
+<meta property="og:description" content="Casa de aldea en Vega de Rengos, con cinco habitaciones dobles y el desayuno casero de Gloria y Toño.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="fuentes/corben-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/karla-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/casa-1280.webp" imagesrcset="img/casa-800.webp 800w, img/casa-1280.webp 1280w" imagesizes="100vw" fetchpriority="high"><!-- solo-portada-a -->
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/portada-a.css" id="css-portada">
+<link rel="stylesheet" href="css/valle.css">
+<script>
+  /* Bloqueante y corto: el estado antes del primer pintado. */
+  (function () {
+    var h = document.documentElement, q = new URLSearchParams(location.search);
+    h.classList.remove('sin-js'); h.classList.add('js');
+    // el alto de la pantalla en px: lo rehace solo un cambio de tamaño de verdad (no la barra del móvil)
+    h.style.setProperty('--alto', innerHeight + 'px');
+    // recargar a media portada: siempre desde arriba (salvo #ancla)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('con-movimiento');
+    h.dataset.portada = 'a';
+    // MANDO DE MAQUETA (no viaja al cliente): solo con ?revision. La elección vive en la URL, nada en localStorage.
+    if (q.has('revision')) {
+      h.classList.add('revision');
+      // MANDO DE PORTADA
+      if (q.get('portada') === 'b') {
+        h.dataset.portada = 'b';
+        var l = document.getElementById('css-portada'); if (l) l.href = 'css/portada-b.css';
+      }
+      // /MANDO DE PORTADA
+      if (q.get('version') === 'sobria') h.classList.add('sobria');
+    }
+    // /MANDO DE MAQUETA
+  })();
+</script>
+</head>
+<body>
+<a class="saltar" href="#la-casa">Saltar al contenido</a>
+
+<!-- ============ CABECERA ============ -->
+<header class="cab" id="cab">
+  <a class="marca" href="#portada" aria-label="Casa María Cecilia, al principio">
+    <img src="marca/azulejo-cabecera.svg" alt="" width="62" height="44">
+    <span>Casa<br>María Cecilia</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Secciones">
+    <ul>
+      <li><a href="#habitaciones">Habitaciones</a></li>
+      <li><a href="#desayunos">Desayunos</a></li>
+      <li><a href="#muniellos">Muniellos</a></li>
+      <li><a href="#alrededor">Alrededor</a></li>
+      <li class="menu-solo-movil"><a href="#gloria-y-tono">Gloria y Toño</a></li>
+      <li class="menu-solo-movil"><a href="#contacto">Condiciones y contacto</a></li>
+    </ul>
+  </nav>
+  <a class="boton cab-reservar" href="#reservar">Ver fechas</a>
+  <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-raya" aria-hidden="true"></span><span class="vh">Menú</span></button>
+</header>
+
+<main id="contenido">
+  <!-- ============ 0 · PORTADA (A o B; la elegida monta su CSS y su JS) ============ -->
+  <section class="portada" id="portada" aria-label="Portada">
+<!-- portada-a:inicio -->
+    <!-- PORTADA A · «El azulejo» (agente Azulejo): su cartel de cerámica, redibujado, con el esmalte que brilla según
+         la luz (ratón, dedo o, si no se toca, una luz que pasa sola). Al bajar, la casita pintada en el azulejo se posa
+         sobre la casa de la foto y se convierte en ella. -->
+    <div class="portada-a">
+      <div class="fijo">
+        <img class="foto" src="img/casa-1280.webp" srcset="img/casa-800.webp 800w, img/casa-1280.webp 1280w" sizes="100vw"
+             width="1280" height="853" fetchpriority="high"
+             alt="La casa: planta baja de piedra, piso alto verde y galería de madera, con hortensias rosas y malvas delante">
+        <div class="velo" aria-hidden="true"></div>
+
+        <div class="columna">
+          <div class="sitio-azulejo">
+            <div class="azulejo">
+              <img class="azulejo-img" src="marca/azulejo.svg" alt="El cartel de cerámica de la casa: la casita pintada y «casa M.ª Cecilia» en letra verde" width="540" height="380">
+            </div>
+          </div>
+          <div class="texto t0">
+            <h1>Casa de aldea en Vega de Rengos</h1>
+            <p>Cinco habitaciones dobles junto a los bosques de Muniellos, con el desayuno casero de Gloria y Toño.</p>
+            <div class="botones">
+              <a class="boton" href="#reservar">Ver fechas</a>
+              <a class="boton claro" href="#habitaciones">Las habitaciones</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="texto t1" aria-hidden="true">
+          <h2>La de verdad, igual que en el azulejo</h2>
+          <p>Piedra abajo, verde arriba, la galería de madera y las hortensias delante. Restaurada sin perder su estructura de aldea.</p>
+        </div>
+      </div>
+
+      <!-- con movimiento reducido (o sin JS) el paso del azulejo a la casa se cuenta con una foto quieta -->
+      <div class="pasos-quietos">
+        <figure>
+          <img src="img/fachada-800.webp" alt="La fachada con su galería de madera, el césped y las hortensias" loading="lazy" width="800" height="438">
+          <figcaption><b>La de verdad, igual que en el azulejo.</b> Piedra abajo, verde arriba, la galería de madera y las hortensias delante. Restaurada sin perder su estructura de aldea.</figcaption>
+        </figure>
+      </div>
+    </div>
+<!-- portada-a:fin -->
+  </section>
+  <div class="fin-portada" id="fin-portada" aria-hidden="true"></div>
+
+  <!-- ============ 1 · LA CASA ============ -->
+  <section class="seccion casa" id="la-casa" aria-labelledby="casa-tit">
+    <div class="ancho casa-rejilla">
+      <div class="casa-texto">
+        <h2 class="titular" id="casa-tit">Una casa de aldea, restaurada sin perderla</h2>
+        <p class="entradilla">Piedra y madera, la galería acristalada, el jardín con hortensias y la huerta. Es una casa compartida: reservas tu habitación y el salón, la galería y el jardín son de todos los que están esos días. Abierta todo el año.</p>
+        <ul class="cifras" aria-label="La casa en cifras">
+          <li class="cifra"><b><span data-dato="habitaciones">5</span></b><span>habitaciones dobles, todas con baño</span></li>
+          <li class="cifra"><b><span data-dato="plazas">10</span><small>+<span data-dato="supletorias">2</span></small></b><span>plazas, con dos camas supletorias</span></li>
+          <li class="cifra"><b><span data-dato="categoria">3</span></b><span>trisqueles, la categoría más alta de las casas de aldea asturianas</span></li>
+          <li class="cifra"><b><span data-dato="precioBaja">45</span> €</b><span>la habitación doble por noche, desde</span>
+            <span class="solo-sobria por-persona">desde 22,50 € por persona y noche</span>
+          </li>
+        </ul>
+      </div>
+      <figure class="casa-foto">
+        <img src="img/galeria-1280.webp" srcset="img/galeria-800.webp 800w, img/galeria-1280.webp 1280w" sizes="(min-width: 960px) 42vw, 100vw" width="1280" height="960" alt="La galería-comedor: ventanales con visillos, mesa de comedor y butacas de flores" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="ancho en-la-casa">
+      <h3>En la casa</h3>
+      <dl>
+        <div><dt>Salón</dt><dd>Con chimenea, pared de piedra y vigas de madera.</dd></div>
+        <div><dt>Galería</dt><dd>El comedor, acristalado, en la galería de madera.</dd></div>
+        <div><dt>Cocina</dt><dd>De uso común, con lavavajillas. Y lavadora.</dd></div>
+        <div><dt>Fuera</dt><dd>Jardín, terraza, la huerta y aparcamiento gratis.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 2 · LAS HABITACIONES (rojo teja, como sus paredes) ============ -->
+  <section class="seccion habitaciones" id="habitaciones" aria-labelledby="hab-tit">
+    <div class="ancho hab-cab">
+      <h2 class="titular" id="hab-tit">Cinco habitaciones, cada una a su manera</h2>
+      <p class="entradilla">Las hay de matrimonio y de dos camas; cuál es cada una, <span class="por-confirmar">por confirmar</span>. Todas tienen lo mismo:</p>
+      <ul class="en-tu-habitacion" aria-label="En cada habitación">
+        <li>Baño propio con ducha y secador</li>
+        <li>Calefacción</li>
+        <li>Televisión</li>
+        <li>Escritorio</li>
+        <li>Wifi</li>
+      </ul>
+    </div>
+    <div class="ancho galeria">
+<!-- GALERIA (generado por scripts/fotos.py: no editar a mano) -->
+<nav class="estancias-indice" aria-label="Estancias"><ul><li><a href="#e-dormitorios" data-estancia="e-dormitorios">Dormitorios</a></li><li><a href="#e-bano" data-estancia="e-bano">Baño</a></li><li><a href="#e-salon" data-estancia="e-salon">Salón</a></li><li><a href="#e-galeria" data-estancia="e-galeria">Galería</a></li><li><a href="#e-cocina" data-estancia="e-cocina">Cocina</a></li><li><a href="#e-fuera" data-estancia="e-fuera">Fuera</a></li></ul></nav>
+<div class="estancias">
+<article class="estancia" id="e-dormitorios" aria-labelledby="e-dormitorios-t"><header class="estancia-cab"><h3 id="e-dormitorios-t">Dormitorios</h3><p>Cinco habitaciones dobles, cada una distinta: paredes rojo teja o claras, espejos dorados, cabeceros de madera tallada y tapicerías de flores. Todas con baño propio.</p></header><div class="fotos" data-n="3"><figure class="foto" style="--r:1.5000"><button class="foto-abrir" type="button" data-foto="dormitorio-1" aria-label="Ampliar: Habitación de paredes rojo teja con cabecero de madera tallada, espejo con forma de corazón y colcha de flores rojas"><img src="img/galeria/dormitorio-1-800.webp" srcset="img/galeria/dormitorio-1-800.webp 800w, img/galeria/dormitorio-1-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="800" alt="Habitación de paredes rojo teja con cabecero de madera tallada, espejo con forma de corazón y colcha de flores rojas" loading="lazy" decoding="async"></button></figure><figure class="foto" style="--r:1.5000"><button class="foto-abrir" type="button" data-foto="dormitorio-2" aria-label="Ampliar: Habitación roja con espejo dorado, butaca y sofá tapizados a rayas y una ventana abierta al monte"><img src="img/galeria/dormitorio-2-800.webp" srcset="img/galeria/dormitorio-2-800.webp 800w, img/galeria/dormitorio-2-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="800" alt="Habitación roja con espejo dorado, butaca y sofá tapizados a rayas y una ventana abierta al monte" loading="lazy" decoding="async"></button></figure><figure class="foto" style="--r:1.5000"><button class="foto-abrir" type="button" data-foto="dormitorio-3" aria-label="Ampliar: Habitación de dos camas, con cabeceros de madera oscura y colchas claras"><img src="img/galeria/dormitorio-3-800.webp" srcset="img/galeria/dormitorio-3-800.webp 800w, img/galeria/dormitorio-3-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="800" alt="Habitación de dos camas, con cabeceros de madera oscura y colchas claras" loading="lazy" decoding="async"></button></figure></div><div class="fotos" data-n="2"><figure class="foto" style="--r:1.5000"><button class="foto-abrir" type="button" data-foto="dormitorio-4" aria-label="Ampliar: Habitación roja con armario de madera, espejo dorado tallado y butaca a rayas"><img src="img/galeria/dormitorio-4-800.webp" srcset="img/galeria/dormitorio-4-800.webp 800w, img/galeria/dormitorio-4-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="800" alt="Habitación roja con armario de madera, espejo dorado tallado y butaca a rayas" loading="lazy" decoding="async"></button></figure><figure class="foto" style="--r:1.5000"><button class="foto-abrir" type="button" data-foto="dormitorio-5" aria-label="Ampliar: Habitación de paredes claras con espejo dorado, mesilla de madera y sofá de flores"><img src="img/galeria/dormitorio-5-800.webp" srcset="img/galeria/dormitorio-5-800.webp 800w, img/galeria/dormitorio-5-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="800" alt="Habitación de paredes claras con espejo dorado, mesilla de madera y sofá de flores" loading="lazy" decoding="async"></button></figure></div><div class="fotos" data-n="2"><figure class="foto" style="--r:1.3333"><button class="foto-abrir" type="button" data-foto="dormitorio-6" aria-label="Ampliar: Cama con cabecero de madera oscura, mesilla tallada y un ramo de rosas"><img src="img/galeria/dormitorio-6-800.webp" srcset="img/galeria/dormitorio-6-800.webp 800w, img/galeria/dormitorio-6-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="900" alt="Cama con cabecero de madera oscura, mesilla tallada y un ramo de rosas" loading="lazy" decoding="async"></button></figure><figure class="foto" style="--r:1.3333"><button class="foto-abrir" type="button" data-foto="dormitorio-7" aria-label="Ampliar: Rincón de una habitación roja: espejo dorado, cómoda oscura y butaca a rayas"><img src="img/galeria/dormitorio-7-800.webp" srcset="img/galeria/dormitorio-7-800.webp 800w, img/galeria/dormitorio-7-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="900" alt="Rincón de una habitación roja: espejo dorado, cómoda oscura y butaca a rayas" loading="lazy" decoding="async"></button></figure></div></article>
+<article class="estancia" id="e-bano" aria-labelledby="e-bano-t"><header class="estancia-cab"><h3 id="e-bano-t">Baño</h3><p>Cada habitación tiene el suyo, con ducha y secador.</p></header><div class="fotos" data-n="1"><figure class="foto" style="--r:1.5000"><button class="foto-abrir" type="button" data-foto="bano-1" aria-label="Ampliar: Baño de una habitación: lavabo redondo sobre madera, secador y la mampara de la ducha"><img src="img/galeria/bano-1-800.webp" srcset="img/galeria/bano-1-800.webp 800w, img/galeria/bano-1-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="800" alt="Baño de una habitación: lavabo redondo sobre madera, secador y la mampara de la ducha" loading="lazy" decoding="async"></button></figure></div></article>
+<article class="estancia" id="e-salon" aria-labelledby="e-salon-t"><header class="estancia-cab"><h3 id="e-salon-t">Salón</h3><p>Con chimenea, pared de piedra y vigas de madera. De uso común.</p></header><div class="fotos" data-n="1"><figure class="foto" style="--r:1.3333"><button class="foto-abrir" type="button" data-foto="salon-1" aria-label="Ampliar: El salón: chimenea de ladrillo con campana de madera, pared de piedra, sofás y un reloj de pared"><img src="img/galeria/salon-1-800.webp" srcset="img/galeria/salon-1-800.webp 800w, img/galeria/salon-1-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="900" alt="El salón: chimenea de ladrillo con campana de madera, pared de piedra, sofás y un reloj de pared" loading="lazy" decoding="async"></button></figure></div></article>
+<article class="estancia" id="e-galeria" aria-labelledby="e-galeria-t"><header class="estancia-cab"><h3 id="e-galeria-t">Galería</h3><p>El comedor, en la galería acristalada de madera que se ve desde fuera.</p></header><div class="fotos" data-n="1"><figure class="foto" style="--r:1.3333"><button class="foto-abrir" type="button" data-foto="galeria-1" aria-label="Ampliar: La galería-comedor: ventanales con visillos, mesa de comedor, butacas de flores y suelo de baldosa"><img src="img/galeria/galeria-1-800.webp" srcset="img/galeria/galeria-1-800.webp 800w, img/galeria/galeria-1-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="900" alt="La galería-comedor: ventanales con visillos, mesa de comedor, butacas de flores y suelo de baldosa" loading="lazy" decoding="async"></button></figure></div></article>
+<article class="estancia" id="e-cocina" aria-labelledby="e-cocina-t"><header class="estancia-cab"><h3 id="e-cocina-t">Cocina</h3><p>Cocina de uso común, con lavavajillas.</p></header><div class="fotos" data-n="1"><figure class="foto" style="--r:1.3333"><button class="foto-abrir" type="button" data-foto="cocina-1" aria-label="Ampliar: La cocina: muebles blancos, placa, campana y una ventana"><img src="img/galeria/cocina-1-800.webp" srcset="img/galeria/cocina-1-800.webp 800w, img/galeria/cocina-1-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="900" alt="La cocina: muebles blancos, placa, campana y una ventana" loading="lazy" decoding="async"></button></figure></div></article>
+<article class="estancia" id="e-fuera" aria-labelledby="e-fuera-t"><header class="estancia-cab"><h3 id="e-fuera-t">Fuera</h3><p>El jardín con césped y hortensias, y el azulejo junto a la puerta.</p></header><div class="fotos" data-n="2"><figure class="foto" style="--r:1.5000"><button class="foto-abrir" type="button" data-foto="fuera-1" aria-label="Ampliar: La casa detrás del macizo de hortensias rosas y malvas del jardín"><img src="img/galeria/fuera-1-800.webp" srcset="img/galeria/fuera-1-800.webp 800w, img/galeria/fuera-1-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="800" alt="La casa detrás del macizo de hortensias rosas y malvas del jardín" loading="lazy" decoding="async"></button></figure><figure class="foto" style="--r:1.5000"><button class="foto-abrir" type="button" data-foto="fuera-2" aria-label="Ampliar: La pared de piedra junto a la puerta, con el azulejo pintado, ventanas con geranios y hortensias"><img src="img/galeria/fuera-2-800.webp" srcset="img/galeria/fuera-2-800.webp 800w, img/galeria/fuera-2-1200.webp 1200w" sizes="(min-width: 1000px) 30vw, 50vw" width="1200" height="800" alt="La pared de piedra junto a la puerta, con el azulejo pintado, ventanas con geranios y hortensias" loading="lazy" decoding="async"></button></figure></div></article>
+</div>
+<!-- /GALERIA -->
+    </div>
+  </section>
+
+  <!-- ============ 3 · LOS DESAYUNOS DE GLORIA (sin fotos: no hay ninguna de sus desayunos) ============ -->
+  <section class="seccion desayunos" id="desayunos" aria-labelledby="des-tit">
+    <div class="ancho des-rejilla">
+      <div class="des-texto">
+        <h2 class="titular" id="des-tit">Los desayunos de Gloria</h2>
+        <p class="entradilla">Es lo que más repiten sus huéspedes: «todo hecho en casa». Esto es lo que nombran.</p>
+        <p class="des-incluido">¿Va incluido en el precio? <span class="por-confirmar">Por confirmar</span></p>
+      </div>
+      <ul class="carta" aria-label="Lo que nombran las reseñas">
+        <li><span class="carta-nombre">Bizcocho de nueces</span><svg class="pincel" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 11C70 7 150 6 230 8s120 3 167 1" pathLength="1"/></svg></li>
+        <li><span class="carta-nombre">Bizcocho de avellana</span><svg class="pincel" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 9c80-3 160-2 240 1s110 1 152-2" pathLength="1"/></svg></li>
+        <li><span class="carta-nombre">Tortillas recién hechas</span><svg class="pincel" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 10c60 3 140 2 220-1s130-2 174 1" pathLength="1"/></svg></li>
+        <li><span class="carta-nombre">Embutidos</span><svg class="pincel" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9c90-2 170-3 250 0s100 2 144 0" pathLength="1"/></svg></li>
+        <li><span class="carta-nombre">Mermeladas caseras</span><svg class="pincel" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 10c70-4 150-4 230-1s120 3 163 0" pathLength="1"/></svg></li>
+      </ul>
+    </div>
+    <div class="ancho des-citas">
+      <figure class="cita">
+        <blockquote><p>«los desayunos de Gloria son de otro mundo que ni un hotel de 5 estrellas»</p></blockquote>
+        <figcaption>Hector Delafuente, en Google, agosto de 2025</figcaption>
+      </figure>
+      <figure class="cita">
+        <blockquote><p>«Los desayunos caseros e increíbles de Gloria (nunca olvidaré el bizcocho de avellana)»</p></blockquote>
+        <figcaption>Beatriz Pérez-Picón Fdz, en Google, junio de 2025</figcaption>
+      </figure>
+      <figure class="cita">
+        <blockquote><p>«Desayuno casero de sobresaliente.»</p></blockquote>
+        <figcaption>Marta T F, en Google, junio de 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 4 · GLORIA Y TOÑO (reseñas literales; sin fotos de personas) ============ -->
+  <section class="seccion anfitriones" id="gloria-y-tono" aria-labelledby="gyt-tit">
+    <div class="ancho gyt-rejilla">
+      <div class="gyt-nota">
+        <p class="gyt-numero"><span data-dato="notaTexto">4,9</span></p>
+        <p class="gyt-de">de nota en Google, con <span data-dato="resenasGoogle">129</span> reseñas</p>
+        <a class="boton borde" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+Mar%C3%ADa+Cecilia+Vega+de+Rengos" data-dato-href="google" target="_blank" rel="noopener">Leer las reseñas<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fuera"/></svg></a>
+      </div>
+      <div class="gyt-texto">
+        <h2 class="titular" id="gyt-tit">Gloria y Toño</h2>
+        <p class="entradilla">Llevan la casa desde hace al menos quince años, y hay quien repite. Gloria hace los desayunos; Toño cuida la huerta y te aconseja por dónde andar.</p>
+        <div class="resenas">
+          <figure class="cita cita-grande">
+            <blockquote><p>«Después de 15 años, sigue en la misma linea de 10, en amabilidad, respeto y servicio.»</p></blockquote>
+            <figcaption>Antonio Gonzalez, en Google, septiembre de 2026</figcaption>
+          </figure>
+          <figure class="cita">
+            <blockquote><p>«Gloria y Toño harán que te sientas como en casa»</p></blockquote>
+            <figcaption>Javier Huertas Rodriguez, en Google, junio de 2026</figcaption>
+          </figure>
+          <figure class="cita">
+            <blockquote><p>«Los dueños son encantadores y están en todo momento pendientes de los detalles.»</p></blockquote>
+            <figcaption>Bea Peña, agosto de 2026</figcaption>
+          </figure>
+          <figure class="cita">
+            <blockquote><p>«Toño siempre atento y dispuesto a aconsejarte sobre el entorno»</p></blockquote>
+            <figcaption>Hector Delafuente, agosto de 2025</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · MUNIELLOS, CON PERMISO (ficha oficial del Principado, consultada el 2026-12-16) ============ -->
+  <section class="seccion muniellos" id="muniellos" aria-labelledby="mun-tit">
+    <div class="ancho mun-rejilla">
+      <div class="mun-texto">
+        <h2 class="titular" id="mun-tit">Muniellos, con permiso</h2>
+        <p class="entradilla">La Reserva Natural Integral de Muniellos queda cerca de casa, pero no se entra sin más: hace falta un permiso del Principado de Asturias, con plazas limitadas cada día.<span id="mun-distancia"></span></p>
+        <ol class="mun-pasos">
+          <li><h3>Pídelo</h3><p>En la web del Principado. El plazo de cada año se abre el 15 de diciembre del anterior y las plazas se dan por orden de llegada.</p></li>
+          <li><h3>Confírmalo</h3><p>Entre 23 y 15 días antes de la visita, los dos incluidos. Si no, se anula.</p></li>
+          <li><h3>Ten en cuenta</h3><p>Un permiso por persona y año; quien va al frente del grupo, mayor de edad. Sin animales de compañía. Cierra el 1 y el 6 de enero, el 24, el 25 y el 31 de diciembre, y los martes de enero, febrero, marzo, noviembre y diciembre.</p></li>
+        </ol>
+        <div class="botones">
+          <a class="boton" href="https://www62.asturias.es/muniellos/#/reserva" target="_blank" rel="noopener">Pedir el permiso<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fuera"/></svg></a>
+          <a class="boton borde" href="https://miprincipado.asturias.es/-/dboid-6269000001646778499500" target="_blank" rel="noopener">Ficha oficial<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fuera"/></svg></a>
+        </div>
+        <p class="mun-fuente">Datos de la ficha oficial del Principado (AUTO0014T01), consultada el 16 de diciembre de 2026. Compruébalos allí antes de ir.</p>
+      </div>
+      <form class="mun-fecha" id="mun-fecha" aria-labelledby="mun-fecha-tit">
+        <h3 id="mun-fecha-tit">Elige la noche según tu permiso</h3>
+        <label for="mun-dia">Día de tu visita a Muniellos</label>
+        <input type="date" id="mun-dia" name="dia" required>
+        <div class="mun-salida" id="mun-salida" aria-live="polite">
+          <p>Pon el día y te decimos cuándo confirmarlo y qué noches dormir aquí.</p>
+        </div>
+        <button class="boton" type="submit" id="mun-ver" disabled>Ver esas noches</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 6 · EL VALLE EN 3D (lo monta js/valle/ dentro de su figura; css/valle.css) ============ -->
+  <section class="seccion el-valle" id="el-valle" aria-labelledby="valle-tit">
+    <div class="ancho">
+      <h2 class="titular" id="valle-tit">Los bosques de alrededor</h2>
+      <p class="entradilla">Hayas, robles y castaños alrededor de Vega de Rengos.</p>
+    </div>
+    <div class="ancho">
+      <figure id="valle" hidden></figure>
+      <p class="sin-3d-nota" id="valle-sin-3d">Las distancias a cada sitio, <a href="#alrededor">justo aquí debajo</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7 · ALREDEDOR (data/distancias.json, del agente Valle: OSRM sobre OpenStreetMap) ============ -->
+  <section class="seccion alrededor" id="alrededor" aria-labelledby="alr-tit">
+    <div class="ancho alr-rejilla">
+      <div class="alr-texto">
+        <h2 class="titular" id="alr-tit">A cuánto queda todo</h2>
+        <p class="entradilla" id="alr-desde">En coche y por carretera, desde la casa.</p>
+        <div class="alr-sitios" id="alr-sitios" role="group" aria-label="Elige un sitio"></div>
+      </div>
+      <div class="alr-lectura" id="alr-lectura" aria-live="polite">
+        <p class="alr-nombre" id="alr-nombre">Elige un sitio</p>
+        <p class="alr-cifras"><span class="alr-min" id="alr-min"></span><span class="alr-km" id="alr-km"></span></p>
+        <p class="alr-nota" id="alr-nota"></p>
+        <button class="boton borde" type="button" id="alr-ver" hidden>Verlo en el 3D</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8 · RESERVAR (simulador: js/reserva.js) ============ -->
+  <section class="seccion reservar" id="reservar" aria-labelledby="res-tit">
+    <div class="ancho">
+      <h2 class="titular" id="res-tit">Elige las fechas</h2>
+      <p class="entradilla">Mira qué noches hay sitio y cuánto saldría. Para reservar de verdad, Booking, el teléfono o el correo.</p>
+    </div>
+    <div class="ancho motor" id="motor">
+      <p class="sello-demo">Simulación: días y precios de ejemplo. No se envía ni se guarda nada.</p>
+      <div class="motor-izq">
+        <fieldset class="motor-tipo">
+          <legend>Habitación</legend>
+          <label><input type="radio" name="tipo" value="" checked> <span>Me da igual</span></label>
+          <label><input type="radio" name="tipo" value="matrimonio"> <span>De matrimonio</span></label>
+          <label><input type="radio" name="tipo" value="dos-camas"> <span>De dos camas</span></label>
+        </fieldset>
+        <div class="motor-cal" id="motor-cal"></div>
+      </div>
+      <div class="motor-der">
+        <div class="motor-personas">
+          <div><label for="motor-hab">Habitaciones</label><select id="motor-hab"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+          <div><label for="motor-adultos">Personas</label><select id="motor-adultos"></select></div>
+        </div>
+        <p class="motor-nota-sup" id="motor-nota-sup" hidden></p>
+        <div class="motor-resumen" id="motor-resumen" aria-live="polite"><p>Elige el día de llegada.</p></div>
+        <a class="boton motor-booking" id="motor-booking" href="https://www.booking.com/hotel/es/casa-maria-cecilia.es.html" target="_blank" rel="noopener">Reservar en Booking<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fuera"/></svg></a>
+        <div class="motor-otros">
+          <a href="tel:+34985911132" data-dato-href="telefonoEnlace" data-prefijo="tel:"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg><span data-dato="telefono">985 91 11 32</span></a>
+          <a href="mailto:casamariacecilia@hotmail.com" id="motor-correo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-correo"/></svg>Preguntar por correo</a>
+        </div>
+        <p class="motor-supuestos">Supuestos de la simulación: la habitación doble a 45 € la noche en temporada baja y a 50 € en alta, y la cama supletoria a 15 € (precios de su ficha oficial). Qué fechas son temporada alta no lo dice la ficha: aquí, Semana Santa, del 1 de julio al 15 de septiembre y del 23 de diciembre al 6 de enero. Tres habitaciones de matrimonio y dos de dos camas, también supuesto. Los días ocupados son de ejemplo. En Booking salen sus precios y su disponibilidad de verdad.</p>
+      </div>
+      <noscript><p>Para reservar: Booking, el 985 91 11 32, el 648 668 253 o casamariacecilia@hotmail.com.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ============ 9 · CONDICIONES Y CONTACTO ============ -->
+  <section class="seccion contacto" id="contacto" aria-labelledby="con-tit">
+    <div class="ancho contacto-rejilla">
+      <div>
+        <h2 class="titular" id="con-tit">Condiciones y contacto</h2>
+        <dl class="condiciones">
+          <div><dt>Llegada</dt><dd><span data-dato="entrada">de 16:00 a 22:00</span>. Avisa de a qué hora llegas. <span class="por-confirmar">Horas de su ficha de Booking, por confirmar con ellos</span></dd></div>
+          <div><dt>Salida</dt><dd><span data-dato="salida">de 8:00 a 11:30</span></dd></div>
+          <div><dt>Desayuno</dt><dd><span class="por-confirmar">Si va incluido en el precio, por confirmar</span></dd></div>
+          <div><dt>Grupos</dt><dd>No se aceptan despedidas de soltero ni celebraciones parecidas. Para reservar, mayor de 18 años.</dd></div>
+          <div><dt>Abierta</dt><dd>Todo el año</dd></div>
+          <div><dt>Registro de turismo</dt><dd><span data-dato="registro">CA.AS.1135</span>, casa de aldea de <span data-dato="categoria">3</span> trisqueles</dd></div>
+        </dl>
+      </div>
+      <div class="contacto-datos">
+        <address>
+          <a href="tel:+34985911132" data-dato-href="telefonoEnlace" data-prefijo="tel:"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg><span data-dato="telefono">985 91 11 32</span></a>
+          <a href="tel:+34648668253" data-dato-href="movilEnlace" data-prefijo="tel:"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg><span data-dato="movil">648 668 253</span></a>
+          <a href="mailto:casamariacecilia@hotmail.com" data-dato-href="email" data-prefijo="mailto:"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-correo"/></svg><span data-dato="email">casamariacecilia@hotmail.com</span></a>
+          <span class="contacto-linea"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span data-dato="direccion">Vega de Rengos s/n, 33183 Cangas del Narcea (Asturias)</span></span>
+          <span class="contacto-redes"><a href="https://www.facebook.com/CasaMariaCecilia" data-dato-href="facebook" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/casa_mariacecilia/" data-dato-href="instagram" target="_blank" rel="noopener">Instagram</a></span>
+        </address>
+        <div class="mapa" id="mapa">
+          <button class="boton borde" type="button" id="mapa-boton"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Ver el mapa</button>
+          <p class="mapa-nota">Al pulsar se carga Google Maps, que puede usar sus cookies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PIE: el azulejo entero y quieto (lo que abrió la portada; PLIEGO §5 bis) ============ -->
+<footer class="pie" id="pie">
+  <div class="ancho pie-rejilla">
+    <figure class="pie-azulejo" id="pie-azulejo">
+      <img src="marca/azulejo-pie.svg" width="540" height="380" alt="El azulejo de la casa: la casita pintada y «casa M.ª Cecilia» en letra verde de pincel" loading="lazy" decoding="async">
+    </figure>
+    <div class="pie-texto">
+      <p class="pie-nombre">Casa María Cecilia</p>
+      <p><span data-dato="direccion">Vega de Rengos s/n, 33183 Cangas del Narcea (Asturias)</span><br>Registro de turismo <span data-dato="registro">CA.AS.1135</span></p>
+      <p><a href="tel:+34985911132" data-dato-href="telefonoEnlace" data-prefijo="tel:" data-dato="telefono">985 91 11 32</a><br><a href="mailto:casamariacecilia@hotmail.com" data-dato-href="email" data-prefijo="mailto:" data-dato="email">casamariacecilia@hotmail.com</a></p>
+      <nav class="pie-legal" aria-label="Avisos legales">
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="accesibilidad.html">Accesibilidad</a>
+      </nav>
+      <p class="pie-nota">Fotos: de sus fichas en Booking y en Fuentes del Narcea. Reseñas: Google.</p>
+      <p class="pie-nota" id="pie-fuentes"></p>
+      <p class="pie-nota">Propuesta de web para Casa María Cecilia, hecha con datos públicos. Lo que falta está marcado «por confirmar».</p>
+    </div>
+  </div>
+</footer>
+
+<!-- visor de fotos: abre por NOMBRE (la serie es la de la galería, en el mismo orden). window.CECILIA.abrirFoto -->
+<dialog class="visor" id="visor" aria-label="Fotos de la casa">
+  <figure class="visor-figura">
+    <img id="visor-img" alt="" width="1200" height="800">
+    <figcaption id="visor-pie"></figcaption>
+  </figure>
+  <p class="visor-cuenta" id="visor-cuenta" aria-live="polite"></p>
+  <button class="visor-boton visor-ant" id="visor-ant" type="button" aria-label="Foto anterior"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-izquierda"/></svg></button>
+  <button class="visor-boton visor-sig" id="visor-sig" type="button" aria-label="Foto siguiente"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-derecha"/></svg></button>
+  <button class="visor-boton visor-cerrar" id="visor-cerrar" type="button" aria-label="Cerrar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cerrar"/></svg></button>
+</dialog>
+
+<!-- aviso de cookies -->
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies. Guarda en tu navegador que has visto este aviso y, si pulsas «Ver el mapa», Google Maps puede poner las suyas. <a href="cookies.html">Más información</a>.</p>
+  <button class="boton" id="cookies-ok" type="button">Entendido</button>
+</div>
+
+<!-- MANDO DE MAQUETA: no viaja al sitio del cliente (ver README, «Quitar los mandos») -->
+<div class="mando" id="mando" role="group" aria-label="Probar la web" hidden>
+  <!-- MANDO DE PORTADA -->
+  <p class="mando-tit">Portada</p>
+  <div class="mando-fila">
+    <button type="button" data-portada="a" aria-pressed="true">El azulejo</button>
+    <button type="button" data-portada="b" aria-pressed="false">Las hortensias</button>
+  </div>
+  <!-- /MANDO DE PORTADA -->
+  <p class="mando-tit">Versión</p>
+  <div class="mando-fila">
+    <button type="button" data-densidad="ceramica" aria-pressed="true">Cerámica</button>
+    <button type="button" data-densidad="sobria" aria-pressed="false">Sobria</button>
+  </div>
+</div>
+<!-- /MANDO DE MAQUETA -->
+
+<!-- ICONOS: Phosphor Icons (MIT), los mismos de cabanas-huma-vegadeo-web -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="i-tel" viewBox="0 0 256 256"><path d="M223.94,174.08A48.33,48.33,0,0,1,176,216,136,136,0,0,1,40,80,48.33,48.33,0,0,1,81.920,32.06a8,8,0,0,1,8.3,4.8l21.13,47.2a8,8,0,0,1-.66,7.53L89.32,117a7.93,7.93,0,0,0-.54,7.81c8.27,16.930,25.77,34.22,42.75,42.41a7.92,7.92,0,0,0,7.83-.59l25-21.3a8,8,0,0,1,7.59-.69l47.16,21.13A8,8,0,0,1,223.94,174.080Z" class="ico-capa"/><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+<symbol id="i-correo" viewBox="0 0 256 256"><path d="M224,56l-96,88L32,56Z" class="ico-capa"/><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 256 256"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" class="ico-capa"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+<symbol id="i-fuera" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+<symbol id="i-cerrar" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="i-izquierda" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
+<symbol id="i-derecha" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
+</svg>
+
+<script src="js/config.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/reserva.js"></script>
+<script type="module" src="js/valle/arranque.js"></script>
+</body>
+</html>

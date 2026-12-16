@@ -1,0 +1,147 @@
+{
+ "fotos": [
+  {
+   "nombre": "dormitorio-1",
+   "estancia": "dormitorios",
+   "alt": "Habitación de paredes rojo teja con cabecero de madera tallada, espejo con forma de corazón y colcha de flores rojas",
+   "w": 1200,
+   "h": 800,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "dormitorio-2",
+   "estancia": "dormitorios",
+   "alt": "Habitación roja con espejo dorado, butaca y sofá tapizados a rayas y una ventana abierta al monte",
+   "w": 1200,
+   "h": 800,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "dormitorio-3",
+   "estancia": "dormitorios",
+   "alt": "Habitación de dos camas, con cabeceros de madera oscura y colchas claras",
+   "w": 1200,
+   "h": 800,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "dormitorio-4",
+   "estancia": "dormitorios",
+   "alt": "Habitación roja con armario de madera, espejo dorado tallado y butaca a rayas",
+   "w": 1200,
+   "h": 800,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "dormitorio-5",
+   "estancia": "dormitorios",
+   "alt": "Habitación de paredes claras con espejo dorado, mesilla de madera y sofá de flores",
+   "w": 1200,
+   "h": 800,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "dormitorio-6",
+   "estancia": "dormitorios",
+   "alt": "Cama con cabecero de madera oscura, mesilla tallada y un ramo de rosas",
+   "w": 1200,
+   "h": 900,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "dormitorio-7",
+   "estancia": "dormitorios",
+   "alt": "Rincón de una habitación roja: espejo dorado, cómoda oscura y butaca a rayas",
+   "w": 1200,
+   "h": 900,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "bano-1",
+   "estancia": "bano",
+   "alt": "Baño de una habitación: lavabo redondo sobre madera, secador y la mampara de la ducha",
+   "w": 1200,
+   "h": 800,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "salon-1",
+   "estancia": "salon",
+   "alt": "El salón: chimenea de ladrillo con campana de madera, pared de piedra, sofás y un reloj de pared",
+   "w": 1200,
+   "h": 900,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "galeria-1",
+   "estancia": "galeria",
+   "alt": "La galería-comedor: ventanales con visillos, mesa de comedor, butacas de flores y suelo de baldosa",
+   "w": 1200,
+   "h": 900,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "cocina-1",
+   "estancia": "cocina",
+   "alt": "La cocina: muebles blancos, placa, campana y una ventana",
+   "w": 1200,
+   "h": 900,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "fuera-1",
+   "estancia": "fuera",
+   "alt": "La casa detrás del macizo de hortensias rosas y malvas del jardín",
+   "w": 1200,
+   "h": 800,
+   "anchos": [
+    800,
+    1200
+   ]
+  },
+  {
+   "nombre": "fuera-2",
+   "estancia": "fuera",
+   "alt": "La pared de piedra junto a la puerta, con el azulejo pintado, ventanas con geranios y hortensias",
+   "w": 1200,
+   "h": 800,
+   "anchos": [
+    800,
+    1200
+   ]
+  }
+ ]
+}

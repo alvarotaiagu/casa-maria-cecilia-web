@@ -1,0 +1,121 @@
+/* ------------------------------------------------------------------
+   «Los bosques de alrededor» (agente Valle): lo que va dentro de
+   <figure id="valle">. La sección es oscura (--monte, de Web); aquí
+   solo se leen sus variables. La proporción la lleva la escena, no la
+   figura: debajo van los mandos de especies, el día y la ficha.
+   ------------------------------------------------------------------ */
+#valle.valle:not([hidden]) { aspect-ratio: auto; display: grid; gap: 1.1rem; margin: 0; }
+.valle-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- la escena (3D o plan B) ---------- */
+.valle-escena {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #1d2b22;
+  border-radius: 2px; isolation: isolate;
+}
+@media (max-width: 760px) { .valle-escena { aspect-ratio: 4 / 5; } }
+.valle-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; z-index: 1; }
+.valle-lienzo:active { cursor: grabbing; }
+.valle-planb { position: absolute; inset: 0; z-index: 0; background: #2a3a2e; }
+.valle-planb svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+.con-3d .valle-planb { visibility: hidden; }
+.cargando .valle-escena::after {
+  content: 'Cargando el relieve…'; position: absolute; left: 1rem; bottom: 1rem; z-index: 3;
+  font: 600 .82rem/1 var(--f-texto); color: var(--claro); background: rgb(21 33 26 / .72); padding: .5rem .75rem; border-radius: 999px;
+}
+
+/* plan B: letras a tamaño de pantalla (--pb-u = unidades del viewBox por píxel, lo pone planb.js) */
+.valle-planb { --pb-u: 1; }
+.valle-planb text { font-family: var(--f-texto); paint-order: stroke; stroke: rgb(16 24 19 / .82); stroke-linejoin: round; fill: var(--claro); }
+.pb-sitio text { font-size: calc(var(--pb-u) * 13px); font-weight: 600; stroke-width: calc(var(--pb-u) * 3px); }
+.pb-sitio circle { fill: var(--claro); stroke: #15211A; stroke-width: calc(var(--pb-u) * 1px); r: calc(var(--pb-u) * 3px); }
+.pb-sitio[data-tipo="pico"] text { font-style: italic; font-weight: 400; }
+.pb-sitio.marcado text { fill: var(--ocre); font-size: calc(var(--pb-u) * 15px); }
+.pb-limite { fill: none; stroke: #E8C46A; stroke-width: calc(var(--pb-u) * 2.2px); stroke-dasharray: calc(var(--pb-u) * 9px) calc(var(--pb-u) * 5px); }
+.pb-reserva { font-size: calc(var(--pb-u) * 15px); font-weight: 700; fill: #F3DFA6 !important; text-anchor: middle; stroke-width: calc(var(--pb-u) * 3.5px); letter-spacing: .02em; }
+.pb-casa circle { fill: var(--ocre); stroke: var(--claro); stroke-width: calc(var(--pb-u) * 2.5px); r: calc(var(--pb-u) * 7.5px); }
+.pb-casa text { font: 700 calc(var(--pb-u) * 14px) var(--f-titulo); stroke-width: calc(var(--pb-u) * 3.5px); }
+.pb-rayo-sol { stroke: #FFE2A0; stroke-width: calc(var(--pb-u) * 2px); stroke-dasharray: calc(var(--pb-u) * 3px) calc(var(--pb-u) * 4px); }
+.pb-astro-sol { fill: #FFE7B0; r: calc(var(--pb-u) * 4.5px); }
+.pb-rayo-luna { stroke: #CFD8F2; stroke-width: calc(var(--pb-u) * 1.5px); stroke-dasharray: calc(var(--pb-u) * 2px) calc(var(--pb-u) * 4px); }
+.pb-astro-luna { fill: #E6EAF4; r: calc(var(--pb-u) * 4px); }
+.pb-marca circle { fill: none; stroke: var(--claro); stroke-width: calc(var(--pb-u) * 2.5px); r: calc(var(--pb-u) * 10px); }
+.pb-marca text { font-size: calc(var(--pb-u) * 13px); font-weight: 700; stroke-width: calc(var(--pb-u) * 3px); }
+
+/* ---------- rótulos del 3D ---------- */
+.valle-rotulos { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.valle-rotulo {
+  position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; visibility: hidden;
+  font: 600 .78rem/1 var(--f-texto); color: var(--claro); letter-spacing: .01em;
+  padding: .32rem .55rem; border-radius: 999px; background: rgb(21 33 26 / .66);
+  translate: -50% -100%; margin-top: -6px;
+}
+.valle-rotulo::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 6px; background: rgb(246 247 241 / .7); }
+.valle-rotulo.visible { opacity: 1; visibility: visible; }
+.valle-rotulo[data-tipo="casa"] { background: var(--ocre); color: #15211A; font-family: var(--f-titulo); font-weight: 400; font-size: .86rem; }
+.valle-rotulo[data-tipo="casa"]::after { background: var(--ocre); width: 2px; height: 10px; }
+.valle-rotulo[data-tipo="reserva"] { background: none; color: #F3DFA6; font-size: .9rem; font-weight: 700; text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
+.valle-rotulo[data-tipo="reserva"]::after, .valle-rotulo[data-tipo="pico"]::after { display: none; }
+.valle-rotulo[data-tipo="pico"] { background: none; font-style: italic; font-weight: 400; text-shadow: 0 1px 3px rgb(0 0 0 / .85); }
+.valle-rotulo[data-tipo="especie"] { background: var(--claro); color: #15211A; font-weight: 700; }
+.valle-rotulo[data-tipo="especie"]::after { background: var(--claro); width: 2px; height: 14px; }
+.valle-rotulo[data-tipo="especie"].tapada { background: rgb(246 247 241 / .7); }
+.valle-rotulo.marcado { background: var(--claro); color: #15211A; }
+.valle-sobria .valle-rotulo::after { display: none; }
+
+/* ---------- mandos sobre la escena ---------- */
+.valle-mandos {
+  position: absolute; left: .75rem; right: .75rem; top: .75rem; z-index: 3;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; pointer-events: none;
+}
+.valle-par { display: inline-flex; pointer-events: auto; background: rgb(21 33 26 / .72); border-radius: 999px; padding: 3px; }
+.valle-par button {
+  font: 600 .84rem/1 var(--f-texto); color: var(--claro); background: none; border: 0; border-radius: 999px;
+  min-height: 40px; padding: .55rem .9rem; cursor: pointer;
+}
+.valle-par button[aria-pressed="true"] { background: var(--claro); color: #15211A; }
+.valle-giro button { min-width: 40px; padding: .4rem .7rem; font-size: 1.15rem; }
+@media (hover: hover) { .valle-par button[aria-pressed="false"]:hover { background: rgb(246 247 241 / .16); } }
+.valle-hora, .valle-pista {
+  position: absolute; z-index: 3; margin: 0; pointer-events: none;
+  font: 500 .76rem/1.3 var(--f-texto); color: var(--claro); text-shadow: 0 1px 3px rgb(0 0 0 / .85);
+}
+.valle-hora { left: .9rem; bottom: .8rem; max-width: 70%; }
+.valle-pista { right: .9rem; bottom: .8rem; text-align: right; max-width: 40%; opacity: .85; transition: opacity .4s; }
+.girado .valle-pista { opacity: 0; }
+.valle-fps { position: absolute; right: .6rem; top: 3.6rem; z-index: 3; font: 600 .75rem/1 ui-monospace, monospace; color: #fff; background: rgb(0 0 0 / .6); padding: .3rem .45rem; }
+@media (max-width: 760px) {
+  .valle-par button { font-size: .8rem; padding: .5rem .7rem; }
+  .valle-pista { display: none; }
+  .valle-hora { max-width: calc(100% - 1.8rem); }
+}
+
+/* ---------- debajo: especies, día y ficha ---------- */
+.valle-panel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.1rem 2.2rem; align-items: start; }
+@media (max-width: 860px) { .valle-panel { grid-template-columns: minmax(0, 1fr); } }
+.valle-especies { display: flex; flex-wrap: wrap; gap: .45rem; grid-column: 1 / -1; }
+.valle-chip {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: .45rem .9rem .45rem .55rem;
+  font: 600 .88rem/1 var(--f-texto); color: var(--claro); background: rgb(246 247 241 / .07);
+  border: 1px solid rgb(246 247 241 / .22); border-radius: 999px; cursor: pointer;
+  transition: background-color .2s var(--curva, ease), border-color .2s var(--curva, ease);
+}
+.valle-chip i { width: 1.05rem; height: 1.05rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25); flex: none; }
+.valle-chip[aria-pressed="true"] { background: var(--claro); color: #15211A; border-color: var(--claro); }
+@media (hover: hover) { .valle-chip[aria-pressed="false"]:hover { background: rgb(246 247 241 / .14); } }
+.valle-calendario label { display: block; font: 600 .9rem/1.3 var(--f-texto); }
+.valle-calendario output { font-weight: 400; color: var(--ocre); }
+.valle-cal-fila { display: flex; align-items: center; gap: .8rem; margin-top: .55rem; }
+.valle-cal-fila input { flex: 1; min-width: 0; accent-color: var(--ocre); height: 32px; }
+.valle-hoy { font: 600 .82rem/1 var(--f-texto); color: var(--claro); background: none; border: 1px solid rgb(246 247 241 / .35); border-radius: 999px; min-height: 36px; padding: .4rem .8rem; cursor: pointer; }
+.valle-nota { font-size: .82rem; color: var(--tinta-suave); margin: .45rem 0 0; }
+.valle-info { font-size: .95rem; line-height: 1.5; max-width: 62ch; }
+.valle-info p { margin: 0 0 .5rem; }
+.valle-info ul { margin: .3rem 0 .5rem; padding-left: 1.1rem; }
+.valle-info li { margin-bottom: .25rem; }
+.valle-info strong { font-family: var(--f-titulo); font-weight: 400; font-size: 1.08rem; color: var(--claro); }
+.valle-info a { color: var(--claro); }
+.valle-latin { font-style: italic; color: var(--tinta-suave); font-size: .86rem; }
+.valle-pie { font-size: .76rem; color: var(--tinta-suave); line-height: 1.45; }
+.valle-escena :focus-visible, .valle-panel :focus-visible { outline: 2px solid var(--foco, #E4D39F); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .valle-chip, .valle-pista { transition: none; } }
+.valle [hidden] { display: none !important; }

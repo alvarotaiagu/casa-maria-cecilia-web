@@ -1,0 +1,61 @@
+/* ------------------------------------------------------------------
+   Casa María Cecilia · portada B · «Entre hortensias» (agente Web)
+   Solo se carga si se elige la B (en la reunión, desde el mando). Lee las variables de
+   css/estilo.css. Portada del boceto ref/bocetos/css/b.css; en el móvil el
+   nombre sube al monte oscuro de arriba y no pisa la fachada.
+   ------------------------------------------------------------------ */
+.portada-b { position: relative; background: var(--monte); color: var(--claro); }
+.pb-fijo { position: relative; height: var(--alto); min-height: 34rem; overflow: hidden; touch-action: pan-y; }
+/* las dos capas son la misma foto encajada igual: así casan al píxel */
+.pb-capa { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 45%; }
+.pb-fondo { z-index: 0; }
+.pb-delante { z-index: 2; pointer-events: none; }
+.pb-velo-arriba { position: absolute; inset: 0 0 auto 0; height: 55%; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgb(13 21 16 / .5), rgb(13 21 16 / .12) 60%, rgb(13 21 16 / 0)); }
+.pb-velo-abajo { position: absolute; inset: auto 0 0 0; height: 46%; z-index: 3; pointer-events: none;
+  background: linear-gradient(rgb(13 21 16 / 0), rgb(13 21 16 / .55) 55%, rgb(13 21 16 / .84)); }
+
+/* el nombre, entre la casa (detrás) y las hortensias (delante) */
+.pb-rotulo {
+  position: absolute; z-index: 1; margin: 0;
+  right: clamp(1.1rem, 4vw, 4rem); top: clamp(5rem, calc(var(--alto) * .12), 7.5rem);
+  text-align: right; font-weight: 400; color: var(--claro);
+  text-shadow: 0 4px 40px rgb(8 14 10 / .35);
+}
+.pb-casa { display: block; font: 700 clamp(1rem, 1.5vw, 1.35rem)/1 var(--f-texto); letter-spacing: .02em; margin-bottom: .4em; }
+.pb-nombre { display: block; max-width: 7ch; margin-left: auto; font: 400 clamp(3.6rem, 8.2vw, 8.6rem)/.92 var(--f-titulo); letter-spacing: -.035em; }
+
+.pb-texto { position: absolute; z-index: 4; left: clamp(1.1rem, 5vw, 4.5rem); bottom: clamp(1.8rem, calc(var(--alto) * .06), 4rem); width: min(33rem, calc(100% - 2.2rem)); }
+.pb-texto p { margin: 0 0 1.4rem; font-size: clamp(1.04rem, 1.3vw, 1.18rem); color: rgb(246 247 241 / .95); max-width: 40ch; text-shadow: 0 1px 18px rgb(8 14 10 / .5); }
+.pb-texto .pb-tit { font: 400 clamp(2rem, 3.6vw, 3.2rem)/1.06 var(--f-titulo); letter-spacing: -.02em; margin: 0 0 .9rem; color: var(--claro); text-shadow: 0 2px 24px rgb(8 14 10 / .5); }
+.pb-t1 { opacity: 0; pointer-events: none; }
+.pb-t1::before {   /* velo propio bajo el texto final: lo de debajo es claro y movido */
+  content: ''; position: absolute; z-index: -1; inset: -40% -30% -35% -25%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(13 21 16 / .72), rgb(13 21 16 / .45) 55%, rgb(13 21 16 / 0));
+}
+
+.pb-quietos { display: none; }
+
+/* con movimiento: la portada dura tres pantallas y el escenario se queda fijo */
+.con-movimiento .portada-b { height: calc(var(--alto) * 3); }
+.con-movimiento .pb-fijo { position: sticky; top: 0; }
+.con-movimiento .pb-capa, .con-movimiento .pb-rotulo { will-change: transform; }
+.con-movimiento .pb-delante { transform-origin: 62% 100%; }
+.con-movimiento .pb-fondo { transform-origin: 30% 45%; }
+
+/* sin movimiento: foto quieta y el paso contado con una foto más abajo */
+html:not(.con-movimiento) .pb-t1 { display: none; }
+html:not(.con-movimiento) .pb-quietos { display: block; padding: clamp(3rem, 7vw, 6rem) var(--margen) 0; background: var(--fondo); color: var(--tinta); }
+.pb-quietos figure { max-width: 1240px; margin: 0 auto; }
+.pb-quietos img { width: 100%; }
+.pb-quietos figcaption { margin-top: 1rem; color: var(--tinta-suave); max-width: 60ch; }
+
+@media (max-width: 760px) {
+  /* la foto algo más alta que la pantalla y pegada arriba: la casa baja y deja sitio al nombre */
+  .pb-capa { object-position: 30% 0; height: 114%; }
+  /* el nombre, arriba y en una línea, sobre el monte oscuro: ya no cae sobre la fachada */
+  .pb-rotulo { left: clamp(1.1rem, 5vw, 4.5rem); right: clamp(1.1rem, 5vw, 4.5rem); top: calc(var(--cab) + .4rem); text-align: left; }
+  .pb-nombre { font-size: clamp(2.1rem, 10.4vw, 3.4rem); margin-left: 0; max-width: none; white-space: nowrap; }
+  .pb-velo-arriba { height: 50%; background: linear-gradient(rgb(13 21 16 / .62), rgb(13 21 16 / .28) 55%, rgb(13 21 16 / 0)); }
+  .pb-velo-abajo { height: 52%; }
+}

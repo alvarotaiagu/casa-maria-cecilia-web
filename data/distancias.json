@@ -1,0 +1,95 @@
+{
+ "desde": "Casa María Cecilia, en Vega de Rengos",
+ "origen": {
+  "lat": 43.045901,
+  "lon": -6.616942,
+  "enganche_m": 29
+ },
+ "aproximado": false,
+ "nota": "En coche por la ruta más rápida (OSRM con datos de OpenStreetMap); los minutos son de la ruta sin tráfico. Origen: el punto de la ficha oficial, que cae sobre el tejado de la casa en la ortofoto (VALLE.md). Muniellos: hasta la entrada de Tablizas; dentro solo se entra con permiso.",
+ "fuente": "Rutas: OSRM (project-osrm.org) · lugares © colaboradores de OpenStreetMap (ODbL) y Nomenclátor Geográfico Básico © IGN (CC BY 4.0)",
+ "fecha": "2026-12-16",
+ "sitios": [
+  {
+   "nombre": "Muniellos (entrada por Tablizas)",
+   "tipo": "naturaleza",
+   "km": 7.9,
+   "minutos": 14,
+   "lat": 43.035449,
+   "lon": -6.681805,
+   "fuente": "Turismo Asturias, Centro de Recepción de Visitantes de Muniellos; NGBE «Tablizas de Muniellos» a 180 m; OSM node/4143388213 «Las Tablizas»"
+  },
+  {
+   "nombre": "Bosque de Hermo",
+   "tipo": "naturaleza",
+   "km": 13.3,
+   "minutos": 18,
+   "lat": 42.9783668,
+   "lon": -6.5380805,
+   "fuente": "OSM node/978050207 «Monesteriu d'Ermu» (el pueblo de entrada al bosque)"
+  },
+  {
+   "nombre": "Puerto de Leitariegos",
+   "tipo": "naturaleza",
+   "km": 46,
+   "minutos": 48,
+   "lat": 42.9989734,
+   "lon": -6.4185374,
+   "fuente": "OSM node/705312051 «Puertu de Ḷḷeitariegos» (mountain_pass)"
+  },
+  {
+   "nombre": "Cangas del Narcea",
+   "tipo": "pueblo",
+   "km": 18.8,
+   "minutos": 17,
+   "lat": 43.1774374,
+   "lon": -6.5499784,
+   "fuente": "OSM node/1996612913 (place=town)"
+  },
+  {
+   "nombre": "Corias (monasterio)",
+   "tipo": "pueblo",
+   "km": 21,
+   "minutos": 19,
+   "lat": 43.1946596,
+   "lon": -6.5435213,
+   "fuente": "OSM node/2682093491 «Monasterio de Courias»"
+  },
+  {
+   "nombre": "Degaña",
+   "tipo": "pueblo",
+   "km": 16.7,
+   "minutos": 16,
+   "lat": 42.940944,
+   "lon": -6.573103,
+   "fuente": "NGBE 2813707 (capital de municipio)"
+  },
+  {
+   "nombre": "San Antolín de Ibias",
+   "tipo": "pueblo",
+   "km": 37,
+   "minutos": 51,
+   "lat": 43.037796,
+   "lon": -6.872503,
+   "fuente": "NGBE 2813713 «San Antolín» (capital de Ibias)"
+  },
+  {
+   "nombre": "Oviedo",
+   "tipo": "pueblo",
+   "km": 109,
+   "minutos": 96,
+   "lat": 43.3618625,
+   "lon": -5.8483581,
+   "fuente": "OSM node/493395619 (place=city)"
+  },
+  {
+   "nombre": "Aeropuerto de Asturias",
+   "tipo": "aeropuerto",
+   "km": 101,
+   "minutos": 94,
+   "lat": 43.561619,
+   "lon": -6.0309098,
+   "fuente": "OSM way/35951935 (aeroway=aerodrome)"
+  }
+ ]
+}
