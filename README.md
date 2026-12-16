@@ -36,8 +36,9 @@ OFL, autoalojadas. Botones y chips en píldora, fotos con canto vivo. Modo oscur
   tejado pintado; claro sobre fondos oscuros. Los campos conservan su contorno.
 - **La fecha de Muniellos**: pones el día de tu permiso y te dice cuándo confirmarlo (de 23 a 15 días antes),
   si ese día está cerrado, y te lleva al simulador con la víspera y el día siguiente ya puestos.
-- Portada A en el móvil: la foto se aleja durante el vuelo para que la casa quepa entera y la casita se posa sobre
-  ella a su tamaño (no se escala). (Azulejo: la casa ocupa el 94 % del ancho al posarse.)
+- Portada A: al bajar, el azulejo entero encoge y vuela a la cabecera, donde se queda como logo (hasta el
+  2026-12-16 su casita se posaba sobre la casa de la foto: a mitad de vuelo se veía grande y torcida). En el
+  móvil la foto se aleja durante el vuelo para que la casa quepa entera.
 
 Lo reutilizado (rehecho para esta web, no copiado a ciegas): de `../cabanas-huma-vegadeo-web/`, el montar/desmontar
 de portadas con `recursos()` + `inventario()`, los scripts de quitar mandos y su prueba, el patrón de `verificar.mjs`

@@ -94,29 +94,22 @@ try {
     const ms = await p.evaluate(() => document.querySelector('.portada-a').dataset.luzMs);
     console.log('  luz: ' + (ms || '¿?') + ' ms por cálculo');
 
-    // el vuelo: en el punto de posarse, la casita casa con la casa y cabe en la pantalla
+    // el vuelo: justo antes de cambiarse por el logo, el azulejo está donde el logo de la cabecera
     const rec = await p.evaluate(() => document.querySelector('.portada-a').offsetHeight - innerHeight);
-    await p.evaluate((y) => scrollTo(0, y), Math.round(rec * 0.47));
+    await p.evaluate((y) => scrollTo(0, y), Math.round(rec * 0.415));
     await p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
     const v = await p.evaluate(() => {
-      const fijo = document.querySelector('.portada-a .fijo').getBoundingClientRect();
-      const az = document.querySelector('.portada-a .azulejo'), svg = az.querySelector('.az-svg');
-      const m = svg.getScreenCTM();
-      const pt = (x, y) => new DOMPoint(x, y).matrixTransform(m);
-      const a = pt(5, 19), b = pt(528, 19);
-      const f = document.querySelector('.portada-a .foto').getBoundingClientRect();
-      const casa = { x0: f.left + 0.074 * f.width, x1: f.left + 0.535 * f.width, y0: f.top + 0.2 * f.height };
-      return { a: [a.x, a.y], b: [b.x, b.y], casa, vw: fijo.width, vh: fijo.height, opac: getComputedStyle(az).opacity };
+      const a = document.querySelector('.portada-a .az-svg').getBoundingClientRect();
+      const l = document.querySelector('.cab .marca img').getBoundingClientRect();
+      return { a: [a.left, a.top, a.width], l: [l.left, l.top, l.width] };
     });
-    const err = Math.max(Math.abs(v.a[0] - v.casa.x0), Math.abs(v.b[0] - v.casa.x1), Math.abs(v.a[1] - v.casa.y0));
-    err < 3 ? bien(`la casita se posa sobre la casa (desvío ${err.toFixed(1)} px)`) : mal(`desvío de la casita ${err.toFixed(1)} px`);
-    const dentro = v.a[0] >= -1 && v.b[0] <= v.vw + 1;
-    dentro ? bien(`y cabe: de ${v.a[0].toFixed(0)} a ${v.b[0].toFixed(0)} px de ${v.vw}`) : mal(`se sale: de ${v.a[0].toFixed(0)} a ${v.b[0].toFixed(0)} px de ${v.vw}`);
+    const err = Math.max(...v.a.map((n, i) => Math.abs(n - v.l[i])));
+    err < 3 ? bien(`el azulejo llega al logo de la cabecera (desvío ${err.toFixed(1)} px)`) : mal(`desvío del azulejo con el logo ${err.toFixed(1)} px: ${JSON.stringify(v)}`);
     // al final, el azulejo no está y el texto final sí
     await p.evaluate((y) => scrollTo(0, y), rec);
     await p.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
-    const fin2 = await p.evaluate(() => ({ az: getComputedStyle(document.querySelector('.portada-a .azulejo')).visibility, t1: getComputedStyle(document.querySelector('.portada-a .t1')).opacity, t1caja: document.querySelector('.portada-a .t1').getBoundingClientRect().top }));
-    fin2.az === 'hidden' && +fin2.t1 > 0.99 ? bien('al final: azulejo fundido y el texto de la casa a la vista') : mal('final: ' + JSON.stringify(fin2));
+    const fin2 = await p.evaluate(() => ({ logo: getComputedStyle(document.querySelector('.cab .marca img')).opacity, az: getComputedStyle(document.querySelector('.portada-a .azulejo')).visibility, t1: getComputedStyle(document.querySelector('.portada-a .t1')).opacity, t1caja: document.querySelector('.portada-a .t1').getBoundingClientRect().top }));
+    fin2.az === 'hidden' && +fin2.logo > 0.99 && +fin2.t1 > 0.99 ? bien('al final: el azulejo es el logo de la cabecera y el texto de la casa está a la vista') : mal('final: ' + JSON.stringify(fin2));
 
     // desmontar: no queda nada vivo
     const inv = await p.evaluate(async () => {

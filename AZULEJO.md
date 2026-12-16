@@ -40,10 +40,10 @@
    mínimo, calcula un fotograma de cada dos. Deja la medida en `.portada-a[data-luz-ms]`.
 3. **Sombra**: imagen aparte con el desenfoque ya hecho (data-URL), fija. Se quitó el `drop-shadow` de CSS del
    boceto, que se recalculaba con cada cambio de la luz.
-4. **Vuelo**: igual que el boceto en escritorio. **En vertical la casita ya no se sale**: la foto se aleja durante
-   el vuelo hasta que la casa ocupa el 94 % del ancho, con su centro al 31 % del alto, y la casita se posa sobre
-   ella a su tamaño real (no escalada). Los cantos de arriba y abajo de la foto se funden con el monte
-   (`mask-image` fijo, no por fotograma) y el texto final queda debajo, sobre oscuro.
+4. **Vuelo** (cambiado el 2026-12-16 a petición de Álvaro): el azulejo entero (placa, casita y letras) encoge y
+   vuela al logo de la cabecera; al llegar se cambia por `.cab .marca img`, que se esconde mientras tanto. Antes la
+   casita sola se posaba sobre la casa de la foto, y a mitad de vuelo se veía grande y torcida. En vertical la foto
+   se sigue alejando para que la casa quepa entera.
 5. **Movimiento reducido**: el azulejo quieto en su sitio, sin pincel, con una luz fija de arriba a la izquierda, y
    la foto de la fachada debajo (`.pasos-quietos`).
 6. **Sobria** (`html.sobria` / `cecilia:densidad`): sin pincel (si llega a mitad, se acaba de golpe); la luz se queda.

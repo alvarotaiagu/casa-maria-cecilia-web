@@ -8,9 +8,9 @@
       de irregularidad del vidriado) calculado una vez, y por fotograma solo la
       cuenta de Blinn-Phong en un lienzo pequeño (sin filtros SVG ni blur por
       fotograma). La luz sigue al ratón o al dedo; si nadie toca, pasa sola;
-   3) al bajar, el azulejo vuela y su casita pintada se posa sobre la casa de
-      la foto y se funde en ella. En el móvil la foto se aleja hasta que la casa
-      entera cabe de lado a lado, y la casita se posa sobre ella a su tamaño.
+   3) al bajar, el azulejo entero encoge y vuela a la cabecera, donde se queda
+      como logo; la foto se queda limpia. En el móvil la foto se aleja hasta que
+      la casa entera cabe de lado a lado.
    Movimiento reducido: el azulejo quieto con una luz fija y la casa debajo.
    Densidad «Sobria»: sin pincel (las letras ya están), la luz se queda.
    Exporta montar(seccion) → desmontar(). Portado de ref/bocetos/js/a.js.
@@ -172,11 +172,16 @@ export function montar(seccion) {
   }
 
   // ---------- 3. el vuelo del azulejo a la casa ----------
-  let reposo = null;
+  // destino: el logo de la cabecera (fija). Mientras vuela, el logo se esconde y, al llegar, se cambian.
+  const logo = document.querySelector('.cab .marca img');
+  let reposo = null, destino = null;
   function medir() {
     const f = fijo.getBoundingClientRect(), s = sitio.getBoundingClientRect();
     reposo = { x: s.left - f.left, y: s.top - f.top, w: s.width };
     azulejo.style.width = s.width + 'px';
+    const l = logo && logo.getBoundingClientRect();
+    // mientras vuela, el escenario está fijado arriba (top 0): el destino se cuenta desde ahí
+    destino = l && l.width ? { x: l.left - f.left, y: l.top, w: l.width } : null;
   }
 
   function encuadre(vw, vh, p) {
@@ -192,7 +197,6 @@ export function montar(seccion) {
     return { w: mezcla(c.w, fin.w, k), h: mezcla(c.h, fin.h, k), x: mezcla(c.x, fin.x, k), y: mezcla(c.y, fin.y, k), retrato };
   }
 
-  const CAS = { x0: 5, y0: 19, x1: 528 };            // la casita en el dibujo: del tejado al alero
   function fotograma(t) {
     if (!reposo) return;
     const p = progreso(pa);
@@ -201,22 +205,22 @@ export function montar(seccion) {
     foto.style.width = e.w.toFixed(1) + 'px'; foto.style.height = e.h.toFixed(1) + 'px';
     foto.style.transform = `translate3d(${e.x.toFixed(1)}px, ${e.y.toFixed(1)}px, 0)`;
 
-    // destino: la casita del dibujo sobre la casa de la foto
-    const cw = (CAS.x1 - CAS.x0) / VB.w, cx = (CAS.x0 - VB.x) / VB.w, cy = (CAS.y0 - VB.y) / VB.w;
-    const wDestino = ((CASA.x1 - CASA.x0) * e.w) / cw;
-    const destino = { x: e.x + CASA.x0 * e.w - cx * wDestino, y: e.y + CASA.y0 * e.h - cy * wDestino, w: wDestino };
-    const k = suave(0.1, 0.46, p);
-    const x = mezcla(reposo.x, destino.x, k), y = mezcla(reposo.y, destino.y, k);
-    const s = mezcla(1, destino.w / reposo.w, k);
-    const giro = Math.sin(k * Math.PI) * -2.5;       // un leve giro de pieza descolgada mientras vuela
+    // el azulejo entero (placa, casita y letras) vuela al logo de la cabecera
+    const k = suave(0.08, 0.42, p);
+    const d = destino || { x: reposo.x, y: reposo.y, w: reposo.w };
+    const x = mezcla(reposo.x, d.x, k), y = mezcla(reposo.y, d.y, k);
+    // la escala, en proporción (no en línea): el encogido se reparte igual por todo el vuelo
+    const s = Math.exp(mezcla(0, Math.log(d.w / reposo.w), k));
+    const giro = Math.sin(k * Math.PI) * -3;         // un leve giro de pieza descolgada mientras vuela
     azulejo.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${s.toFixed(4)}) rotate(${giro.toFixed(2)}deg)`;
 
     const fuera = suave(0.14, 0.32, p);
-    capaPlaca.style.opacity = (1 - fuera).toFixed(3);
-    sombra.style.opacity = (1 - fuera * 0.85).toFixed(3);
-    const funde = suave(0.46, 0.64, p);
-    azulejo.style.opacity = (1 - funde).toFixed(3);
-    azulejo.style.visibility = funde > 0.995 ? 'hidden' : '';
+    sombra.style.opacity = (1 - k).toFixed(3);
+    // al llegar, se cambia por el logo de verdad (mismo dibujo, versión para 62 px)
+    const llega = destino ? suave(0.4, 0.44, p) : suave(0.3, 0.44, p);
+    azulejo.style.opacity = (1 - llega).toFixed(3);
+    azulejo.style.visibility = llega > 0.995 ? 'hidden' : '';
+    if (logo) logo.style.opacity = llega.toFixed(3);
     velo.style.opacity = mezcla(1, e.retrato ? 0.7 : 0.3, suave(0.14, 0.5, p)).toFixed(3);
     luz.capa.style.opacity = (1 - fuera).toFixed(3);
     // la luz se calcula solo mientras la placa se ve y la pieza está en reposo o casi
@@ -382,6 +386,7 @@ export function montar(seccion) {
   return () => {
     corte.abort();
     r.liberar();
+    if (logo) logo.style.opacity = '';
     raiz.classList.remove('a-lista');
   };
 }
