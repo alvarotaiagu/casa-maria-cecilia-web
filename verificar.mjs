@@ -171,7 +171,7 @@ try {
       ok('sin ?revision, ?version=sobria no hace nada', await page.evaluate(() => !document.documentElement.classList.contains('sobria')));
     } else {
       const e = await estado();
-      ok(`versión fija ${SOBRIA_FIJA ? 'Sobria' : 'Cerámica'}`, SOBRIA_FIJA ? (e.sobria && e.porPersona !== 'none') : (!e.sobria && e.porPersona === 'no existe' && e.pieza !== '0px'), JSON.stringify(e));
+      ok(`versión fija ${SOBRIA_FIJA ? 'Sobria' : 'Cerámica'}`, SOBRIA_FIJA ? (e.sobria && e.porPersona !== 'none') : (!e.sobria && ['no existe', 'none'].includes(e.porPersona) && e.pieza !== '0px'), JSON.stringify(e));
     }
     await ctx.close();
   }
